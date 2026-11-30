@@ -67,3 +67,7 @@
 
 ## SEN-12 payment practice / ACTIVE
 - Source b79eb8f, CI 46371380679: all five jobs and 19 Chromium tests PASS; brand high-contrast menu/option/cart/payment/card/cash audit passed serious/critical axe gate. Report 15355125625. New local tender simulation: coin/note selection, undo/reset, shortage/change, card insert/tag choice, guarded completion, reset on return; existing server cancel and frozen submission unchanged. Only UI practice, no payment data or server tender scoring. Updated existing journeys and accessibility checks. New CI NOT_RUN locally; pending. Visual reevaluation of new tender requires fresh captures.
+
+## SEN-12 payment gate PASS / SEN-13 ACTIVE
+- Source 95d79d2, CI 46372041304 all five jobs PASS, Chromium 19 passed (34.5s). Artifact 15354448749 digest independently matched. 35 named brand captures decoded 1080x1920. Local tender UI, card actions and guarded checkout passed tested flows. Exact numeric ledger assertions and full normal-mode axe/touch audit still needed.
+- Add normal and contrast audit journeys, exact/short/overpaid ledger assertions, card insert and tag captures, minimum 48px control checks; cart review guidance and larger receipt/tender controls. Existing server/fixture/machine untouched. New CI NOT_RUN. No final release or 85-point claim.

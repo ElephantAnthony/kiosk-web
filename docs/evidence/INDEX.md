@@ -67,3 +67,5 @@
 - [SEN-11 asset gate PASS](runs/SEN-11-pass-46369608180.md): all five jobs and 17 Chromium tests pass; archive and 17 individual capture digests verified.
 
 - [SEN-12 accessibility checkpoint](runs/SEN-12-pass-46371380679.md): 19 browser tests and five jobs PASS, branded contrast audit and archive digest.
+
+- [SEN-12 payment gate](runs/SEN-12-payment-pass-46372041304.md): 19 Chromium tests, five jobs PASS, actual report and selected capture hashes.
