@@ -53,3 +53,6 @@
 - SEN-09 functional gate PASS: CI 46357195281, five jobs, 15 Chromium tests, all four scenarios completed. Historical browser artifact 15347924862.
 - Refine portrait grid sizing, sticky Doran order summary, brand start screen, compact options, receipt and terminal guidance; add horizontal viewport and terminal image decoding tests. Preserve state machine and contracts. New CI required.
 - Generated 21 independent WebP product images outside repository. Container GitHub DNS unavailable and connector blob creation requires explicit base64 rather than a local file reference; ZIP handoff required. Product image gate pending actual asset commit. Visual score pending new browser capture. No release completion claim.
+
+## SEN-10-Final / ACTIVE
+- CI 46358847417 passed all five jobs and 16 browser tests, artifact 15349068070. Downloaded archive SHA-256 verified against provider metadata: 7411e878ad13331d90ff5af38ff613f67b3fdf5bab4ad5be4ca77e381724fa5d. Remote still has zero Doran WebP assets. Local ZIP contains 21 320x320 images; GitHub DNS failed in container. Add strict catalog asset test (expected to fail until assets registered), uniform portrait cafe captures and grade capture. New CI pending. Do not treat missing assets as pass.

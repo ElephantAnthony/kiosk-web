@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 test('yellow cafe shows original product art, paging and category navigation',async({page})=>{
+  await page.setViewportSize({width:1080,height:1920});
   await page.goto('/');
   await page.getByRole('button',{name:/옐로 카페/}).click();
   await page.getByRole('button',{name:'메뉴 선택 시작'}).click();
@@ -19,7 +20,7 @@ test('yellow cafe shows original product art, paging and category navigation',as
 });
 
 test('yellow checkout stages and receipt use server grading',async({page})=>{
-  await page.setViewportSize({width:800,height:1400});
+  await page.setViewportSize({width:1080,height:1920});
   await page.goto('/');
   await page.getByRole('button',{name:/옐로 카페/}).click();
   await page.getByRole('button',{name:'메뉴 선택 시작'}).click();
@@ -45,5 +46,5 @@ test('yellow checkout stages and receipt use server grading',async({page})=>{
   await expect(page.getByText('주문이 완료되었습니다')).toBeVisible();
   await capture('yellow-complete');
   await page.getByRole('button',{name:'연습 결과 확인'}).click();
-  await expect(page.locator('.score strong')).toHaveText('100%');
+  await expect(page.locator('.score strong')).toHaveText('100%');await capture('yellow-grade');
 });

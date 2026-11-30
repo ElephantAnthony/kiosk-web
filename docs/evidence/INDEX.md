@@ -59,3 +59,5 @@
 - [SEN-09 initial browser failure](runs/SEN-09-fail-45952078834.md): 12 browser passes, one ambiguous store locator failure; repair pending verification.
 
 - [SEN-09 functional gate](runs/SEN-09-pass-46357195281.md): all five jobs passed, 15 browser tests, four catalog scenarios; visual refinement and Doran WebP integration remain open.
+
+- [SEN-10 portrait gate](runs/SEN-10-pass-46358847417.md): 16 Chromium tests passed, archive digest verified, Doran photos still absent.

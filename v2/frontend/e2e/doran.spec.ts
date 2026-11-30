@@ -32,3 +32,15 @@ test('doran cancellation is confirmed by server',async({page})=>{
 });
 
 test('portrait Doran layout keeps primary actions inside horizontal viewport',async({page})=>{await page.setViewportSize({width:1080,height:1920});await page.goto('/');await page.getByRole('button',{name:/도란 버거 키오스크/}).click();await page.getByRole('button',{name:'포장하기',exact:true}).click();await expect(page.locator('.doran-grid')).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(1080);const checkout=page.getByRole('button',{name:'결제하기',exact:true});await expect(checkout).toBeVisible();const bounds=await checkout.boundingBox();expect(bounds).not.toBeNull();expect(bounds!.x+bounds!.width).toBeLessThanOrEqual(1080);});
+
+test('all Doran catalog assets decode without SVG fallback',async({page})=>{
+ await page.setViewportSize({width:1080,height:1920});await page.goto('/');
+ await page.getByRole('button',{name:/도란 버거 키오스크/}).click();await page.getByRole('button',{name:'포장하기',exact:true}).click();
+ const groups=[['버거',['double-bacon','mushroom','chicken','classic','bulgogi','shrimp']],['세트',['double-bacon-set','mushroom-set','chicken-set','classic-set','bulgogi-set','shrimp-set']],['사이드',['fries','sticks','nuggets','salad']],['음료',['cola','zero','sprite','coffee']],['디저트',['icecream']]] as const;
+ for(const [label,ids] of groups){
+  await page.getByRole('group',{name:'메뉴 카테고리'}).getByRole('button',{name:label,exact:true}).click();
+  await expect(page.locator('.doran-grid button')).toHaveCount(ids.length);
+  for(const id of ids){const url='/doran/products/'+id+'.webp';const response=await page.request.get(url);expect(response.status(),id).toBe(200);expect(response.headers()['content-type']).toContain('image/webp');const img=page.locator('.doran-grid img[src="'+url+'"]');await expect(img).toBeVisible();await expect.poll(async()=>img.evaluate(n=>n instanceof HTMLImageElement&&n.complete&&n.naturalWidth===320&&n.naturalHeight===320)).toBe(true);}
+  await expect(page.locator('.doran-grid svg.doran-art')).toHaveCount(0);
+ }
+});
