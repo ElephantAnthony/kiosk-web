@@ -50,7 +50,7 @@ export function App() {
   const doran=s?.scenarioId==='doran-burger-lite';
   const branded=doran||s?.scenarioId==='yellow-cafe';
   const yellowReceipt=branded && state==='COMPLETE' && gradeSession!==c.session?.id;
-  const yellow = branded && (['MENU','OPTION','CART','PAYMENT'].includes(state)||yellowReceipt);
+  const yellow = branded && (['MENU','OPTION','CART','PAYMENT'].includes(state)||yellowReceipt||(doran&&state==='MISSION'));
   const back = ['MENU','OPTION','CART','PAYMENT'].includes(state);
   const cancel = ['MISSION','MENU','OPTION','CART','PAYMENT','SUBMIT_ERROR'].includes(state);
   return <div className={'app'+(contrast?' contrast':'')+(yellow?' yellow-mode':'')+(doran&&yellow?' doran-mode':'')}>
@@ -64,7 +64,7 @@ export function App() {
       {stepIndex[state]!==undefined && <nav aria-label="연습 단계"><ol className="steps">{steps.map((step,i)=><li key={step} aria-current={i===stepIndex[state]?'step':undefined} className={i===stepIndex[state]?'current':i<stepIndex[state]?'done':''}><span>{i+1}</span>{step}</li>)}</ol></nav>}
       <section className={state==='START'?'panel hero':'panel'} aria-labelledby="page-title">
         <p className="eyebrow">{s && state!=='START' ? s.title : 'SENIOSK / PRACTICE'}</p>
-        {yellow && state!=='MENU' && (doran?<DoranHeader activeMs={c.activeMs} send={send} complete={yellowReceipt}/>:<YellowHeader activeMs={c.activeMs} send={send} complete={yellowReceipt}/>)}
+        {yellow && state!=='MENU' && (doran?<DoranHeader activeMs={c.activeMs} send={send} complete={yellowReceipt} start={state==='MISSION'}/>:<YellowHeader activeMs={c.activeMs} send={send} complete={yellowReceipt}/>)}
         <h1 id="page-title" tabIndex={-1} ref={heading}>{yellowReceipt?'주문 완료':title[state]??state}</h1>
         {c.help && <aside id="help-panel" className="notice" aria-label="도움말"><h2>천천히 진행해도 괜찮아요</h2><p>미션에 적힌 메뉴와 옵션을 골라 장바구니에 담아 주세요. 뒤로 가서 수정할 수 있고 실제 돈은 사용하지 않습니다.</p><button className="secondary" onClick={()=>send({type:'HELP'})}>도움말 닫기</button></aside>}
         {c.error && <p role="alert" className="error">{c.error}</p>}
@@ -78,7 +78,7 @@ export function App() {
           </button>)}</div><HealthStatus/>
         </>}
         {state==='STARTING' && <p>서버에서 연습 미션을 발급하는 중입니다.</p>}
-        {c.session && (!yellow || c.help) && ['MISSION','MENU','OPTION','CART','PAYMENT','SUBMIT_ERROR'].includes(state) &&
+        {c.session && (!yellow || c.help || state==='MISSION') && ['MISSION','MENU','OPTION','CART','PAYMENT','SUBMIT_ERROR'].includes(state) &&
           <aside className="mission" aria-label="현재 미션"><strong>오늘의 미션</strong><p>{c.session.mission.instruction}</p></aside>}
         {state==='MISSION' && doran && <DoranStart onChoose={packing=>send({type:'START_ORDER',packing})}/>}
         {state==='MISSION' && !doran && <><p>미션을 읽고 준비되면 시작 버튼을 눌러 주세요. 주문 중에도 미션을 다시 볼 수 있어요.</p><button className="primary" onClick={()=>send({type:'CONTINUE'})}>메뉴 선택 시작</button></>}

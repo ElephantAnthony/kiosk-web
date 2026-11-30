@@ -57,3 +57,5 @@
 - [SEN-07 final M1 release](runs/SEN-07-pass-45922321237.md): all five jobs green, 82 tests, six additional actual captures with verified digests, total eight images. Final evidence supersedes older pending checkpoints.
 
 - [SEN-09 initial browser failure](runs/SEN-09-fail-45952078834.md): 12 browser passes, one ambiguous store locator failure; repair pending verification.
+
+- [SEN-09 functional gate](runs/SEN-09-pass-46357195281.md): all five jobs passed, 15 browser tests, four catalog scenarios; visual refinement and Doran WebP integration remain open.

@@ -48,3 +48,8 @@
 ## SEN-09-Fix / ACTIVE
 - Run 45952078834: four jobs passed, Compose services started, Chromium 12 passed / 1 failed. Generic catalog click used a substring regex matching both Doran stores. Repair exact title click. Add portrait capture, cash, required options, cart edit/removal, wrong payment, identical retry and server cancellation coverage; reset image fallback on product identity change.
 - New tests NOT_RUN locally. Next: inspect CI, retrieve actual report, verify product WebP assets and compare captures. Do not mark release complete.
+
+## SEN-10 / ACTIVE - portrait visual refinements
+- SEN-09 functional gate PASS: CI 46357195281, five jobs, 15 Chromium tests, all four scenarios completed. Historical browser artifact 15347924862.
+- Refine portrait grid sizing, sticky Doran order summary, brand start screen, compact options, receipt and terminal guidance; add horizontal viewport and terminal image decoding tests. Preserve state machine and contracts. New CI required.
+- Generated 21 independent WebP product images outside repository. Container GitHub DNS unavailable and connector blob creation requires explicit base64 rather than a local file reference; ZIP handoff required. Product image gate pending actual asset commit. Visual score pending new browser capture. No release completion claim.
