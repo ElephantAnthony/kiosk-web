@@ -28,9 +28,9 @@ Compared Git blob SHA for 195 files in each tree: baseline 9477fe7 and 015f7dd. 
 | Database | 13/15 | Constraints, real PostgreSQL and indexes; no workload/retention validation |
 | Frontend | 12/15 | Four scenarios, branded UI and explicit machine; visual whitespace, draft recovery and dense styling |
 | Reliability | 8/10 | Frozen retries and durable ACK recovery; untested termination/storage and outbox scale |
-| Tests | 13/15 | 95 passing tests, integration/browser evidence; no load, multi-browser or exhaustive coverage |
+| Tests | 13/15 | 96 passing tests, integration/browser evidence; no load, multi-browser or exhaustive coverage |
 | Security/accessibility | 3/5 | Ownership, CSRF, BCrypt, axe/touch checks; no public deployment security or participant testing |
-| Documentation | 4/5 | README, ADRs, evidence; inline current gallery pending |
+| Documentation | 4/5 | README, ADRs, evidence; inline gallery now registered; documentation score retained |
 | Harness | 4/5 | Prompt gates, traceable corrections; repeated handoffs and CI gaps |
 | Total | 82/100 | Strong verified local prototype, not production-ready |
 
@@ -40,4 +40,4 @@ Visual scores retained Yellow 80 and Doran 81; no new visual design changes. No 
 Browser ZIP independently hashed: f3930501d75d643c92b3528fbe4733c83ac8f5edc261be6c7f03a9a1311a1b7c. Extracted 16 original JPEGs (1080x1920) with manifest, no generated mockups. ZIP local handoff target docs/evidence/images/sen14. Gallery anchor in README must be replaced only once files exist remotely. Current connector cannot ingest local binary file references; no inline image completion claim.
 
 ## Final gate
-Application CI 46376680962 passed all five jobs and 96 tests, including the new timer regression. Remote screenshot directory remains absent at this checkpoint. Register screenshot ZIP, validate image hashes and links, then close. Do not modify main or V1.
+Application CI 46376680962 passed all five jobs and 96 tests, including the new timer regression. User upload 8e36286 supplies all 16 screenshots. Local SHA-256 and remote Git blob identity checks match the original report for all 16. README gallery added. Local prototype gate closed; production readiness not claimed. Do not modify main or V1.

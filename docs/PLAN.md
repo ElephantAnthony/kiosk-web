@@ -84,3 +84,7 @@
 ## SEN-16-CLOSE / ACTIVE
 - Application gate PASS at 46ff040, CI 46376680962: all five jobs, 22 JUnit + 26 PostgreSQL IT + 26 Vitest + 21 Chromium + 1 legacy = 96. SDK suite 7 tests; new maximum Retry-After regression passed. Four scenario markers, admin UI and eight recovered events observed.
 - Remote gallery directory still absent (0/16); Doran product assets 21/21. Main unchanged e0cb5cd. Gallery/hash/link gate BLOCKED until user binary upload. Do not add broken links or mark final close. No application changes required in this checkpoint.
+
+## SEN-16-CLOSE / DONE (local prototype)
+- User upload 8e36286: 16 JPEGs and SHA256.md registered. All 16 local JPEG SHA-256 values match manifest and actual report 15356015041 bytes; calculated Git blob SHA-1 matches remote tree for all 16. Archive SHA-256 matches provider. README embeds eight paired stages using existing paths.
+- V2 tree identical to tested 46ff040; 96 tests / five jobs PASS in 46376680962. Main e0cb5cd unchanged. Documentation-only close; no new application changes. Local prototype development closed; production readiness, real learner research and known limitations remain out of scope. Next: source comprehension and interview preparation.

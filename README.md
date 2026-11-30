@@ -16,7 +16,7 @@ Java 21 / Spring Boot / PostgreSQL / React / TypeScript
 
 V2는 기존 Django 프로젝트에서 발견된 데이터 공유 결함과 측정의 한계를 Spring Boot 기반 구조로 개선한 리엔지니어링 프로젝트입니다. 새로운 기능의 수보다 재현 가능한 오류 해결과 데이터 정합성에 중점을 둡니다.
 
-> **로컬 교육용 프로토타입 검증 완료 (SEN-14 기준).** 전체 CI 5개 Job, 96개 자동 테스트 통과. 4개 시나리오 정상 주문과 두 브랜드의 일반/고대비 모드 검증을 완료했습니다. 실제 학습자 연구, 운영 배포 및 대량 성능 시험은 수행하지 않았습니다.
+> **로컬 교육용 프로토타입 검증 완료 (SEN-16 기준).** 전체 CI 5개 Job, 96개 자동 테스트 통과. 4개 시나리오 정상 주문과 두 브랜드의 일반/고대비 모드 검증을 완료했습니다. 실제 학습자 연구, 운영 배포 및 대량 성능 시험은 수행하지 않았습니다.
 >
 > [최신 검증 결과](docs/evidence/runs/SEN-14-pass-46373133246.md) / [실제 브라우저 보고서](https://github.com/ElephantAnthony/kiosk-web/actions/runs/46373133246/artifacts/15356015041)
 
@@ -48,7 +48,29 @@ V2는 기존 Django 프로젝트에서 발견된 데이터 공유 결함과 측�
 
 [캡처 목록 및 SHA-256](docs/evidence/runs/SEN-14-pass-46373133246.md)
 
-<!-- SEN14-GALLERY: insert verified local screenshots only after binary asset commit -->
+### 최신 실제 키오스크 화면
+
+<table>
+<tr><th>옐로 카페</th><th>도란 버거</th></tr>
+<tr><th colspan="2">메뉴 선택</th></tr>
+<tr><td><img src="docs/evidence/images/sen14/yellow-menu.jpg" alt="옐로 카페 메뉴 선택" width="280"></td><td><img src="docs/evidence/images/sen14/doran-menu.jpg" alt="도란 버거 메뉴 선택" width="280"></td></tr>
+<tr><th colspan="2">상품 옵션 / 세트 구성</th></tr>
+<tr><td><img src="docs/evidence/images/sen14/yellow-option.jpg" alt="옐로 카페 상품 옵션 / 세트 구성" width="280"></td><td><img src="docs/evidence/images/sen14/doran-customize.jpg" alt="도란 버거 상품 옵션 / 세트 구성" width="280"></td></tr>
+<tr><th colspan="2">장바구니</th></tr>
+<tr><td><img src="docs/evidence/images/sen14/yellow-cart.jpg" alt="옐로 카페 장바구니" width="280"></td><td><img src="docs/evidence/images/sen14/doran-cart.jpg" alt="도란 버거 장바구니" width="280"></td></tr>
+<tr><th colspan="2">카드 모의 결제</th></tr>
+<tr><td><img src="docs/evidence/images/sen14/yellow-terminal.jpg" alt="옐로 카페 카드 모의 결제" width="280"></td><td><img src="docs/evidence/images/sen14/doran-terminal.jpg" alt="도란 버거 카드 모의 결제" width="280"></td></tr>
+<tr><th colspan="2">현금 투입 및 거스름돈</th></tr>
+<tr><td><img src="docs/evidence/images/sen14/yellow-normal-cash-change.jpg" alt="옐로 카페 현금 투입 및 거스름돈" width="280"></td><td><img src="docs/evidence/images/sen14/doran-normal-cash-change.jpg" alt="도란 버거 현금 투입 및 거스름돈" width="280"></td></tr>
+<tr><th colspan="2">주문 완료</th></tr>
+<tr><td><img src="docs/evidence/images/sen14/yellow-complete.jpg" alt="옐로 카페 주문 완료" width="280"></td><td><img src="docs/evidence/images/sen14/doran-complete.jpg" alt="도란 버거 주문 완료" width="280"></td></tr>
+<tr><th colspan="2">서버 채점</th></tr>
+<tr><td><img src="docs/evidence/images/sen14/yellow-grade.jpg" alt="옐로 카페 서버 채점" width="280"></td><td><img src="docs/evidence/images/sen14/doran-grade.jpg" alt="도란 버거 서버 채점" width="280"></td></tr>
+<tr><th colspan="2">고대비 메뉴</th></tr>
+<tr><td><img src="docs/evidence/images/sen14/yellow-contrast-menu.jpg" alt="옐로 카페 고대비 메뉴" width="280"></td><td><img src="docs/evidence/images/sen14/doran-contrast-menu.jpg" alt="도란 버거 고대비 메뉴" width="280"></td></tr>
+</table>
+
+실제 Chromium 실행 결과 (CI 46373133246), 원본 1080 × 1920 JPEG 16종. [SHA-256 목록](docs/evidence/images/sen14/SHA256.md). 실제 이용자 데이터가 아닌 자동 테스트 시연입니다.
 
 [최종 소스 감사 및 평가](docs/release/FINAL_AUDIT.md)
 

@@ -32,3 +32,5 @@ Public technical evidence only. No personal application drafts or claimed indivi
 - [SEN-16 final audit and score](release/FINAL_AUDIT.md)
 
 - [SEN-16 application gate](evidence/runs/SEN-16-pass-46376680962.md)
+
+- [SEN-16 final closure](evidence/runs/SEN-16-CLOSE.md)
