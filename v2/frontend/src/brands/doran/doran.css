@@ -13,3 +13,5 @@
  .app.doran-mode .doran-mode-grid .choice{min-height:300px;font-size:1.3rem}
  .app.doran-mode .doran-mode-grid .doran-art{height:190px}
 }
+
+.doran-selection-summary{border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);padding:10px 16px}.doran-selection-summary p{margin:3px 0;font-size:.95rem}.app.doran-mode.contrast .doran-mode-grid .choice[aria-pressed=true],.app.doran-mode.contrast .doran-options .choice[aria-pressed=true]{background:#ffdc52;color:#111;border-color:#ffdc52}.app.doran-mode.contrast .doran-mode-grid .choice[aria-pressed=true] b{color:#111}.app.doran-mode.contrast .doran-options .choice[aria-pressed=true]::before{background:#111;color:#ffdc52}.app.doran-mode.contrast .doran-head button{color:#fff;background:#111;border-color:#fff}

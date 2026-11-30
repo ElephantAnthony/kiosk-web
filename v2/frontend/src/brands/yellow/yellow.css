@@ -130,3 +130,10 @@
  .app.yellow-mode:not(.doran-mode) .yellow-product-detail .yellow-art{max-width:290px;max-height:290px}
  .app.yellow-mode:not(.doran-mode) .yellow-choice-grid .choice{min-height:90px;font-size:1.15rem}
 }
+
+/* SEN-12: payment choice feedback and accessible focus; preserve normal flow. */
+.payment-confirmation{display:grid;gap:8px}.payment-confirmation>p{margin:0;padding:12px 16px;border:1px solid var(--line);border-radius:8px;font-weight:700;color:var(--ink);background:var(--paper)}
+.app.yellow-mode.contrast .yellow-summary-head,.app.yellow-mode.contrast .yellow-discount,.app.yellow-mode.contrast .yellow-terminal-title{background:#252525;color:#fff;border-color:#fff}
+.app.yellow-mode.contrast .yellow-choice-grid .choice[aria-pressed=true]{background:#ffdc52;color:#111;border-color:#ffdc52}
+.app.yellow-mode.contrast .yellow-receipt-product p,.app.yellow-mode.contrast .yellow-note{color:#fff}
+@media(min-width:760px) and (min-height:1100px){.app.yellow-mode .branded-payment-stage .yellow-choice-grid .choice{min-height:112px;font-size:1.35rem}.app.yellow-mode .branded-payment-stage .yellow-step-card{padding:24px}.app.yellow-mode .branded-payment-stage .yellow-step-card h2{font-size:1.4rem}.app.yellow-mode .yellow-terminal{align-content:center}.app.yellow-mode .yellow-terminal .terminal-guide{gap:20px}.app.yellow-mode .yellow-terminal-title{font-size:2rem}.app.yellow-mode .yellow-cart-stage .yellow-empty{padding:50px 20px}}

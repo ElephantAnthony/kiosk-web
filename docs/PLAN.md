@@ -60,3 +60,7 @@
 ## SEN-11-Final / ACTIVE - blocked asset integration
 - Latest source 8be38188: run 46362836781, four jobs passed; Compose failed only the strict Doran asset Content-Type assertion; 16/17 browser tests passed. Remote tree still contains 0/21 photos. Local ZIP checked: 21 WebP, each 320x320; git ls-remote failed DNS. Keep strict test and require user asset upload. No final release pass.
 - Reviewed actual report 15350408600, 17 named brand captures, all portrait; customization 1920px, cart/terminal 1925-1932px. Improve explicit brand tokens, receipt text, action sizes, terminal spacing and Doran detail. New CSS NOT_RUN, new capture required. Evidence in SEN-11-fail-46362836781.md.
+
+## SEN-11 asset gate / PASS; SEN-12 / ACTIVE
+- Source 6c8ad3f, CI 46369608180: five jobs PASS, 17 Chromium tests, 21 WebP checks including HTTP/type/320x320/no fallback. Report 15354435593 independently verified archive digest and 17 portrait captures all 1080x1920. Visual review subjective: Yellow 79/100, Doran 80/100; remaining gaps empty checkout space and inconsistent detail navigation. No user study claim.
+- SEN-12 initial increment: selected set options and required choices summary, simulated payment method feedback and focus restoration between choice and terminal, larger payment targets and high contrast fixes. Add brand-specific keyboard, axe, and portrait captures. No real payment, no server/fixture/state machine change. New checks NOT_RUN locally; CI pending. Cash denomination simulation and deeper bundle behavior not implemented in this increment.

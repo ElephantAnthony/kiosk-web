@@ -63,3 +63,5 @@
 - [SEN-10 portrait gate](runs/SEN-10-pass-46358847417.md): 16 Chromium tests passed, archive digest verified, Doran photos still absent.
 
 - [SEN-11 asset gate failure and portrait review](runs/SEN-11-fail-46362836781.md): 16/17 Chromium, missing WebP, 17 verified capture hashes, visual review before asset integration.
+
+- [SEN-11 asset gate PASS](runs/SEN-11-pass-46369608180.md): all five jobs and 17 Chromium tests pass; archive and 17 individual capture digests verified.
