@@ -45,7 +45,7 @@ test('all registered scenarios can be completed by the same renderer',async({pag
     const record=s.scenarioId==='boram-cafe';
     await expect(page.getByRole('button').filter({has:page.locator('strong').getByText(s.title,{exact:true})})).toBeVisible();
     if(record)await capture(page,'release-start');
-    await button(page,new RegExp(s.title)).click();
+    await page.getByRole('button').filter({has:page.locator('strong').getByText(s.title,{exact:true})}).click();
     const missionText=await page.locator('.mission p').innerText();
     const mission=s.missions.find(m=>m.instruction===missionText)!;
     expect(mission).toBeDefined();

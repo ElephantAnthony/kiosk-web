@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
-export function DoranArt({id}:{id:string}) {
+export function DoranArt({id}:{id:string}) { return <DoranArtImage key={id} id={id}/>; }
+function DoranArtImage({id}:{id:string}) {
   const [failed,setFailed]=useState(false);
   const uid=useId().replace(/:/g,'');
   const set=id.endsWith('-set'),drink=['cola','zero','sprite','coffee'].includes(id), fries=id==='fries', snack=['sticks','nuggets','salad','icecream'].includes(id);

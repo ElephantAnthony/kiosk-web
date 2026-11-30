@@ -44,3 +44,7 @@
 ## SEN-09 / ACTIVE - Doran Burger kiosk
 - Approved muted white/gray kiosk with burgundy prices and yellow action buttons; original fictional brand. Preserve old Doran and cafe fixtures, add 21-menu doran-burger-lite fixture with set options and server mission. Use existing shared machine/checkout, guarded preferred packing and product switch. No real payments, coupons, loyalty, or invented order numbers. Set side/drink changes are supported; partial bundles are not yet offered.
 - Add dedicated menu, packing, product detail/customization, shared receipt and terminal with Doran theme. Original SVG fallback and local WebP paths; photorealistic binary assets not yet committed. Browser journey and captures added; verification NOT_RUN locally; CI required.
+
+## SEN-09-Fix / ACTIVE
+- Run 45952078834: four jobs passed, Compose services started, Chromium 12 passed / 1 failed. Generic catalog click used a substring regex matching both Doran stores. Repair exact title click. Add portrait capture, cash, required options, cart edit/removal, wrong payment, identical retry and server cancellation coverage; reset image fallback on product identity change.
+- New tests NOT_RUN locally. Next: inspect CI, retrieve actual report, verify product WebP assets and compare captures. Do not mark release complete.
