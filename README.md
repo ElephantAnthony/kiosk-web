@@ -16,7 +16,7 @@ Java 21 / Spring Boot / PostgreSQL / React / TypeScript
 
 V2는 기존 Django 프로젝트에서 발견된 데이터 공유 결함과 측정의 한계를 Spring Boot 기반 구조로 개선한 리엔지니어링 프로젝트입니다. 새로운 기능의 수보다 재현 가능한 오류 해결과 데이터 정합성에 중점을 둡니다.
 
-> **로컬 교육용 프로토타입 검증 완료 (SEN-14 기준).** 전체 CI 5개 Job, 95개 자동 테스트 통과. 4개 시나리오 정상 주문과 두 브랜드의 일반/고대비 모드 검증을 완료했습니다. 실제 학습자 연구, 운영 배포 및 대량 성능 시험은 수행하지 않았습니다.
+> **로컬 교육용 프로토타입 검증 완료 (SEN-14 기준).** 전체 CI 5개 Job, 96개 자동 테스트 통과. 4개 시나리오 정상 주문과 두 브랜드의 일반/고대비 모드 검증을 완료했습니다. 실제 학습자 연구, 운영 배포 및 대량 성능 시험은 수행하지 않았습니다.
 >
 > [최신 검증 결과](docs/evidence/runs/SEN-14-pass-46373133246.md) / [실제 브라우저 보고서](https://github.com/ElephantAnthony/kiosk-web/actions/runs/46373133246/artifacts/15356015041)
 
@@ -283,21 +283,21 @@ docker compose up --build -d --wait
 
 ## 7. 검증 결과
 
-[최신 CI 46373133246](https://github.com/ElephantAnthony/kiosk-web/actions/runs/46373133246): 테스트 대상 478a102, 전체 5개 Job 성공.
+[최신 CI 46376680962](https://github.com/ElephantAnthony/kiosk-web/actions/runs/46376680962): 테스트 대상 46ff040, 전체 5개 Job 성공.
 
 | 검증 | 관측 결과 |
 |---|---|
 | JUnit 단위 | 22개 통과 |
 | 실제 PostgreSQL 통합 | 26개 통과 |
-| Vitest | 25개 통과 |
+| Vitest | 26개 통과 |
 | Chromium Playwright | 21개 통과 |
 | 기존 Django 결함 재현 | 1개 통과 |
 | OpenAPI 실제 재생성 diff | 일치 |
 | Compose 전체 기동 및 health | 통과 |
 | ESLint, typecheck, build | 통과 |
-| Gitleaks | 253개 커밋 검사, 탐지 0건 (설정된 제외 규칙 적용) |
+| Gitleaks | PASS (설정된 제외 규칙 적용) |
 
-총 95개 자동 테스트 통과. 4개 시나리오 정상 주문, 응답 유실 시 동일 주문 재시도, 서버 확인 취소, 오프라인 이벤트 8개 복구 및 관리자 브라우저 검증을 확인했습니다. 두 브랜드의 일반/고대비 결제 경로에서 48px 버튼 검사, 가로 오버플로 검사, axe serious/critical 위반 0건을 확인했습니다. 자동 검사는 전체 WCAG 인증이 아닙니다.
+총 96개 자동 테스트 통과. 4개 시나리오 정상 주문, 응답 유실 시 동일 주문 재시도, 서버 확인 취소, 오프라인 이벤트 8개 복구 및 관리자 브라우저 검증을 확인했습니다. 두 브랜드의 일반/고대비 결제 경로에서 48px 버튼 검사, 가로 오버플로 검사, axe serious/critical 위반 0건을 확인했습니다. 자동 검사는 전체 WCAG 인증이 아닙니다.
 
 [최신 실행 증빙 및 화면 무결성](docs/evidence/runs/SEN-14-pass-46373133246.md) / [초기 M1 검증](docs/evidence/runs/SEN-07-pass-45922321237.md)
 

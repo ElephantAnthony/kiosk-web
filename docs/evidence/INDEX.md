@@ -73,3 +73,5 @@
 - [SEN-14 regression gate](runs/SEN-14-pass-46373133246.md): five jobs PASS, 95 tests, actual browser archive and selected image hashes, main read-only review.
 
 - [SEN-16 final source audit](../release/FINAL_AUDIT.md): source findings, V1 blob comparison, score, and pending final gate.
+
+- [SEN-16 application gate](runs/SEN-16-pass-46376680962.md): 96 tests, five jobs PASS; gallery registration remains blocked.

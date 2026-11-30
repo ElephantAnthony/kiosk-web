@@ -30,3 +30,5 @@ Public technical evidence only. No personal application drafts or claimed indivi
 - [SEN-14 regression and accessibility gate](evidence/runs/SEN-14-pass-46373133246.md)
 
 - [SEN-16 final audit and score](release/FINAL_AUDIT.md)
+
+- [SEN-16 application gate](evidence/runs/SEN-16-pass-46376680962.md)

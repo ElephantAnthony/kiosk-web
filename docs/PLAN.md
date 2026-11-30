@@ -80,3 +80,7 @@
 - Read-only comparison: V2 tree at 015f7dd equals tested 478a102; no CI run for docs-only 015f7dd. Main remains e0cb5cd. V1 scoped tree: 195 files each, 194 identical, only mcdonaldapp/tests.py characterization test differs; no added/deleted files in scope. Scope includes six Django app/project/data directories, templates/static and root manage/data/dependency manifests, excludes caches and generated metadata.
 - Verified browser artifact 15356015041 again, 16 representative JPEGs extracted at 1080x1920 with SHA-256 manifest. Binary gallery upload blocked by connector boundary; user ZIP handoff. README gallery anchor added; no broken image links. Final audit and provisional evidence-based score 82/100 recorded.
 - Fix maximum Retry-After timer overflow in EventSdk and add regression test; no server/contract changes. New code CI NOT_RUN. Release gate remains open until new CI and actual screenshot upload.
+
+## SEN-16-CLOSE / ACTIVE
+- Application gate PASS at 46ff040, CI 46376680962: all five jobs, 22 JUnit + 26 PostgreSQL IT + 26 Vitest + 21 Chromium + 1 legacy = 96. SDK suite 7 tests; new maximum Retry-After regression passed. Four scenario markers, admin UI and eight recovered events observed.
+- Remote gallery directory still absent (0/16); Doran product assets 21/21. Main unchanged e0cb5cd. Gallery/hash/link gate BLOCKED until user binary upload. Do not add broken links or mark final close. No application changes required in this checkpoint.

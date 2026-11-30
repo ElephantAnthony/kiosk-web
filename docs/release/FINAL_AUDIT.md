@@ -7,7 +7,7 @@ Reviewed source 015f7dd8ce8f59289c30e826db2ec575816ce818, V2 tree identical to t
 | Severity | Finding | Source / disposition |
 |---|---|---|
 | High for public deployment | No admin login rate limiting, MFA, TLS deployment or account lifecycle | admin/AdminSecurity.java, docker-compose.yml; local-only scope, production gate not met |
-| Medium | Maximum Retry-After can overflow delay+1 timer | analytics-sdk/sdk.ts, transport.ts; clamp timer argument and add regression test, NOT_RUN |
+| Medium | Maximum Retry-After can overflow delay+1 timer | analytics-sdk/sdk.ts, transport.ts; clamped timer argument and regression test PASS in CI 46376680962 |
 | Medium | Session start response loss may leave an orphan; order draft not persisted on reload | session/SessionService.java, kiosk/machine.ts; contract change needed, deferred |
 | Medium | Full outbox getAll and sort per drain, no retention/load test | analytics-sdk/outbox.ts; deferred pending retention policy and workload |
 | Medium | Cash/card gesture checks are local UI practice, not server-authoritative | brands/yellow/YellowStages.tsx, grading/SubmissionRequest.java; documented scope, no real payment |
@@ -40,4 +40,4 @@ Visual scores retained Yellow 80 and Doran 81; no new visual design changes. No 
 Browser ZIP independently hashed: f3930501d75d643c92b3528fbe4733c83ac8f5edc261be6c7f03a9a1311a1b7c. Extracted 16 original JPEGs (1080x1920) with manifest, no generated mockups. ZIP local handoff target docs/evidence/images/sen14. Gallery anchor in README must be replaced only once files exist remotely. Current connector cannot ingest local binary file references; no inline image completion claim.
 
 ## Final gate
-New timer clamp/test not executed at this checkpoint. Run full CI, verify 96 expected tests only if observed, register screenshot ZIP, validate image hashes and links, then close. Do not modify main or V1.
+Application CI 46376680962 passed all five jobs and 96 tests, including the new timer regression. Remote screenshot directory remains absent at this checkpoint. Register screenshot ZIP, validate image hashes and links, then close. Do not modify main or V1.
