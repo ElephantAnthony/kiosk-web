@@ -74,7 +74,7 @@ export class EventSdk {
         const delay=Math.max(backoff,error instanceof DeliveryError?error.retryAfterMs:0);
         this.retryAt=this.clock()+delay;
         this.notify('retrying');
-        if(this.running){clearTimeout(this.timer);this.timer=setTimeout(()=>{void this.flush();},delay+1);}
+        if(this.running){clearTimeout(this.timer);this.timer=setTimeout(()=>{void this.flush();},Math.min(2147483647,delay+1));}
         return;
       }
       try{await this.outbox.acknowledge(ack);}catch{this.storageFailed=true;this.notify('storage-error');return;}

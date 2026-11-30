@@ -40,6 +40,20 @@ describe('durable event delivery',()=>{
     now+=1;await sdk.flush();expect(rows).toEqual([]);
     expect(retryAfter('3',0)).toBe(3000);expect(retryAfter('Thu, 01 Jan 1970 00:00:10 GMT',5000)).toBe(5000);
   });
+  it('does not overflow the timer with a maximum Retry-After',async()=>{
+    vi.useFakeTimers();
+    const add=vi.fn(),remove=vi.fn();
+    vi.stubGlobal('window',{addEventListener:add,removeEventListener:remove});
+    const rows=[row(1)];
+    const send=vi.fn<Transport>().mockRejectedValueOnce(new DeliveryError(429,2147483647)).mockImplementation(async events=>events.map(e=>e.eventId));
+    const sdk=new EventSdk(store(rows),send,()=>Date.now(),()=>1);
+    const timeout=vi.spyOn(globalThis,'setTimeout');
+    try{
+      sdk.start();await sdk.flush();await vi.advanceTimersByTimeAsync(0);
+      expect(timeout.mock.calls.some(call=>call[1]===2147483647)).toBe(true);
+      await vi.advanceTimersByTimeAsync(1000);expect(send).toHaveBeenCalledTimes(1);expect(rows).toHaveLength(1);
+    }finally{sdk.stop();timeout.mockRestore();vi.unstubAllGlobals();vi.useRealTimers();}
+  });
   it('prevents simultaneous flush and retains conflict records',async()=>{
     const rows=[row(1)];const send=vi.fn<Transport>().mockRejectedValue(new DeliveryError(409));
     const sdk=new EventSdk(store(rows),send);

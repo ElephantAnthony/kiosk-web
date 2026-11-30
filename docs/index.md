@@ -28,3 +28,5 @@ Public technical evidence only. No personal application drafts or claimed indivi
 
 ## Latest extended prototype verification
 - [SEN-14 regression and accessibility gate](evidence/runs/SEN-14-pass-46373133246.md)
+
+- [SEN-16 final audit and score](release/FINAL_AUDIT.md)

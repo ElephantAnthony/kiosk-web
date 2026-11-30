@@ -48,6 +48,10 @@ V2는 기존 Django 프로젝트에서 발견된 데이터 공유 결함과 측�
 
 [캡처 목록 및 SHA-256](docs/evidence/runs/SEN-14-pass-46373133246.md)
 
+<!-- SEN14-GALLERY: insert verified local screenshots only after binary asset commit -->
+
+[최종 소스 감사 및 평가](docs/release/FINAL_AUDIT.md)
+
 현금 권종 6종, 부족 금액, 거스름돈, 투입 취소/초기화, 카드 삽입/태그를 브라우저에서 모의 조작합니다. 실제 결제 또는 카드 정보 수집은 없습니다. 현금 권종과 카드 조작 방식 자체는 서버 채점 계약에 포함하지 않습니다.
 
 ### 초기 M1 화면 (보람 카페)
