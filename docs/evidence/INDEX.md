@@ -61,3 +61,5 @@
 - [SEN-09 functional gate](runs/SEN-09-pass-46357195281.md): all five jobs passed, 15 browser tests, four catalog scenarios; visual refinement and Doran WebP integration remain open.
 
 - [SEN-10 portrait gate](runs/SEN-10-pass-46358847417.md): 16 Chromium tests passed, archive digest verified, Doran photos still absent.
+
+- [SEN-11 asset gate failure and portrait review](runs/SEN-11-fail-46362836781.md): 16/17 Chromium, missing WebP, 17 verified capture hashes, visual review before asset integration.

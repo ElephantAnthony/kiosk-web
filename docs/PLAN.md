@@ -56,3 +56,7 @@
 
 ## SEN-10-Final / ACTIVE
 - CI 46358847417 passed all five jobs and 16 browser tests, artifact 15349068070. Downloaded archive SHA-256 verified against provider metadata: 7411e878ad13331d90ff5af38ff613f67b3fdf5bab4ad5be4ca77e381724fa5d. Remote still has zero Doran WebP assets. Local ZIP contains 21 320x320 images; GitHub DNS failed in container. Add strict catalog asset test (expected to fail until assets registered), uniform portrait cafe captures and grade capture. New CI pending. Do not treat missing assets as pass.
+
+## SEN-11-Final / ACTIVE - blocked asset integration
+- Latest source 8be38188: run 46362836781, four jobs passed; Compose failed only the strict Doran asset Content-Type assertion; 16/17 browser tests passed. Remote tree still contains 0/21 photos. Local ZIP checked: 21 WebP, each 320x320; git ls-remote failed DNS. Keep strict test and require user asset upload. No final release pass.
+- Reviewed actual report 15350408600, 17 named brand captures, all portrait; customization 1920px, cart/terminal 1925-1932px. Improve explicit brand tokens, receipt text, action sizes, terminal spacing and Doran detail. New CSS NOT_RUN, new capture required. Evidence in SEN-11-fail-46362836781.md.
