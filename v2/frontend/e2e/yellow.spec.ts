@@ -42,6 +42,7 @@ test('yellow checkout stages and receipt use server grading',async({page})=>{
   await expect(page.locator('img.yellow-terminal-art')).toBeVisible();
   await expect.poll(async()=>page.locator('img.yellow-terminal-art').evaluate(image=>image instanceof HTMLImageElement&&image.complete&&image.naturalWidth>0)).toBe(true);
   await capture('yellow-terminal');
+  await page.getByRole('button',{name:'카드 태그 연습',exact:true}).click();
   await page.getByRole('button',{name:'모의 결제 완료'}).click();
   await expect(page.getByText('주문이 완료되었습니다')).toBeVisible();
   await capture('yellow-complete');

@@ -37,5 +37,6 @@ for(const brand of ['yellow','doran'] as const){
   await b('현금 결제').click();await b('결제하기').click();
   await expect(page.getByRole('heading',{name:'연습용 지폐를 투입해 주세요'})).toBeFocused();
   await audit(page,brand+'-contrast-cash');
+  await expect(b('모의 결제 완료')).toBeDisabled();await b('100원 투입').click();await expect(b('모의 결제 완료')).toBeDisabled();await b('마지막 금액 취소').click();await expect(page.locator('.cash-ledger')).toContainText('0원');await b('50,000원 투입').click();await expect(b('모의 결제 완료')).toBeEnabled();await b('투입 금액 초기화').click();await expect(b('모의 결제 완료')).toBeDisabled();await b('이전으로').click();await b('카드 결제').click();await b('결제하기').click();await expect(b('모의 결제 완료')).toBeDisabled();await b('카드 태그 연습').focus();await page.keyboard.press('Enter');await expect(b('모의 결제 완료')).toBeEnabled();await audit(page,brand+'-contrast-card-ready');await b('모의 결제 완료').click();await expect(page.getByText('주문이 완료되었습니다')).toBeVisible();await audit(page,brand+'-contrast-complete');await b('연습 결과 확인').click();await expect(page.locator('.score strong')).toBeVisible();await audit(page,brand+'-contrast-grade');
  });
 }

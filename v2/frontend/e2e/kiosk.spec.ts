@@ -65,7 +65,7 @@ test('all registered scenarios can be completed by the same renderer',async({pag
     await button(page,'결제하기').click();
     await button(page,payment[mission.payment]).click();
     if(record)await capture(page,'release-payment');
-    if(['yellow-cafe','doran-burger-lite'].includes(s.scenarioId)) await button(page,'결제하기').click();
+    if(['yellow-cafe','doran-burger-lite'].includes(s.scenarioId)) {await button(page,'결제하기').click();if(mission.payment==='CARD')await button(page,'카드 삽입 연습').click();else {const complete=button(page,'모의 결제 완료');for(let n=0;n<100&&await complete.isDisabled();n++)await button(page,'50,000원 투입').click();}}
     await button(page,'모의 결제 완료').click();
     if(['yellow-cafe','doran-burger-lite'].includes(s.scenarioId)) await button(page,'연습 결과 확인').click();
     await expect(page.getByRole('heading',{level:1})).toHaveText('연습 결과');

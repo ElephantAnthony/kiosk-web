@@ -32,22 +32,31 @@ function TerminalArt(){
 function PaymentStage({snapshot,send,total,count}:Omit<Props,'onGrade'>){
   const c=snapshot.context,s=c.scenario!;
   const [terminal,setTerminal]=useState(false);
+  const [notes,setNotes]=useState<number[]>([]);
+  const [cardAction,setCardAction]=useState<'INSERT'|'TAG'|null>(null);
+  const submitted=useRef(false);
+  const inserted=notes.reduce((sum,value)=>sum+value,0);
+  const ready=c.payment==='CARD'?cardAction!==null:c.payment==='CASH'&&inserted>=total;
+  const resetPractice=()=>{setNotes([]);setCardAction(null);submitted.current=false;};
+  const submitPractice=()=>{if(!ready||submitted.current)return;submitted.current=true;send({type:'SUBMIT'});};
   const terminalHeading=useRef<HTMLHeadingElement>(null);
   const paymentHeading=useRef<HTMLHeadingElement>(null);
   useEffect(()=>{if(terminal)terminalHeading.current?.focus();},[terminal]);
-  const returnToPayment=()=>{setTerminal(false);requestAnimationFrame(()=>paymentHeading.current?.focus());};
+  const returnToPayment=()=>{resetPractice();setTerminal(false);requestAnimationFrame(()=>paymentHeading.current?.focus());};
   if(terminal&&c.payment) return <div className="yellow-stage yellow-terminal">
     <div className="yellow-terminal-title">{payment[c.payment]} 결제</div>
     <h2 ref={terminalHeading} tabIndex={-1}>{c.payment==='CARD'?'카드를 단말기에 삽입하거나 태그해 주세요':'연습용 지폐를 투입해 주세요'}</h2>
     {c.payment==='CARD'?<div className="terminal-guide"><TerminalArt/><div><p><strong>카드 삽입</strong> 단말기의 카드 투입구에 넣는 방식입니다.</p><p><strong>카드 태그</strong> 비접촉 표시 영역에 가까이 대는 방식입니다.</p></div></div>:<svg className="yellow-terminal-art" viewBox="0 0 320 200" aria-hidden="true"><rect x="24" y="100" width="272" height="76" rx="12" fill="#303238"/><rect x="53" y="112" width="214" height="16" rx="6" fill="#111"/><path d="M74 18 H246 V113 H74Z" fill="#cde0b8" stroke="#53754c" strokeWidth="2"/><rect x="86" y="29" width="148" height="70" rx="6" fill="none" stroke="#53754c"/><text x="160" y="75" fontSize="30" fontWeight="bold" textAnchor="middle" fill="#365c36">₩</text></svg>}
-    <Totals total={total} count={count}/><p className="yellow-note">실제 카드나 현금을 사용하지 않는 모의 결제입니다.</p>
-    <div className="yellow-actions"><button className="secondary" onClick={returnToPayment}>이전으로</button><button className="yellow-action" onClick={()=>send({type:'SUBMIT'})}>모의 결제 완료</button></div>
+    <section className="practice-tender" aria-label="모의 결제 조작">
+      {c.payment==='CARD'?<><h2>연습용 카드 조작</h2><div className="yellow-choice-grid" role="group" aria-label="카드 사용 방법"><button className="choice" aria-pressed={cardAction==='INSERT'} onClick={()=>setCardAction('INSERT')}>카드 삽입 연습</button><button className="choice" aria-pressed={cardAction==='TAG'} onClick={()=>setCardAction('TAG')}>카드 태그 연습</button></div><p role="status">{cardAction===null?'카드 사용 방법을 선택해 주세요.':cardAction==='INSERT'?'모의 카드 삽입을 확인했습니다.':'모의 카드 태그를 확인했습니다.'}</p></>:<><h2>연습용 금액 선택</h2><div className="cash-denominations" role="group" aria-label="현금 권종">{[100,500,1000,5000,10000,50000].map(n=><button key={n} className="choice" onClick={()=>setNotes(previous=>[...previous,n])}>{money(n)} 투입</button>)}</div><div className="cash-correction"><button className="secondary" disabled={!notes.length} onClick={()=>setNotes(previous=>previous.slice(0,-1))}>마지막 금액 취소</button><button className="secondary" disabled={!notes.length} onClick={()=>setNotes([])}>투입 금액 초기화</button></div><div className="cash-ledger" role="status"><p>투입 금액 <strong>{money(inserted)}</strong></p><p>부족 금액 <strong>{money(Math.max(0,total-inserted))}</strong></p><p>거스름돈 <strong>{money(Math.max(0,inserted-total))}</strong></p><p>{inserted<total?'금액이 부족합니다. 연습용 금액을 추가해 주세요.':'결제할 금액을 충분히 투입했습니다.'}</p></div></>}
+    </section><Totals total={total} count={count}/><p className="yellow-note">실제 카드나 현금을 사용하지 않는 모의 결제입니다.</p>
+    <div className="yellow-actions"><button className="secondary" onClick={returnToPayment}>이전으로</button><button className="yellow-action" disabled={!ready} onClick={submitPractice}>모의 결제 완료</button></div>
   </div>;
   return <div className="yellow-stage branded-payment-stage">
     <section className="yellow-step-card"><h2><span>STEP 1</span> 할인수단</h2><p className="yellow-discount">해당없음</p><p className="hint">이번 연습에서는 쿠폰 및 할인을 사용하지 않습니다.</p></section>
     <section className="yellow-step-card"><h2 ref={paymentHeading} tabIndex={-1}><span>STEP 2</span> 결제수단</h2><div className="yellow-choice-grid" role="group" aria-label="결제 방법">{s.paymentOptions.map(p=><button key={p} className="choice" aria-pressed={c.payment===p} onClick={()=>send({type:'PAY_METHOD',payment:p})}><span aria-hidden="true" className="yellow-pay-icon">{p==='CARD'?'▤':'₩'}</span>{payment[p]} 결제</button>)}</div></section>
     <Receipt scenario={s} cart={c.cart}/><div className="payment-confirmation"><p role="status">{c.payment?payment[c.payment]+' 결제를 선택했습니다.':'결제수단을 선택해 주세요.'}</p><Totals total={total} count={count}/></div>
-    <p className="yellow-note">실제 결제가 없는 연습입니다.</p><div className="yellow-actions"><button className="secondary" onClick={()=>send({type:'BACK'})}>이전으로</button><button className="yellow-action" disabled={!c.payment} onClick={()=>setTerminal(true)}>결제하기</button></div>
+    <p className="yellow-note">실제 결제가 없는 연습입니다.</p><div className="yellow-actions"><button className="secondary" onClick={()=>send({type:'BACK'})}>이전으로</button><button className="yellow-action" disabled={!c.payment} onClick={()=>{resetPractice();setTerminal(true);}}>결제하기</button></div>
   </div>;
 }
 export function YellowStages({snapshot,send,total,count,onGrade}:Props){
