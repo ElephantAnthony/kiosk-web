@@ -71,3 +71,7 @@
 ## SEN-12 payment gate PASS / SEN-13 ACTIVE
 - Source 95d79d2, CI 46372041304 all five jobs PASS, Chromium 19 passed (34.5s). Artifact 15354448749 digest independently matched. 35 named brand captures decoded 1080x1920. Local tender UI, card actions and guarded checkout passed tested flows. Exact numeric ledger assertions and full normal-mode axe/touch audit still needed.
 - Add normal and contrast audit journeys, exact/short/overpaid ledger assertions, card insert and tag captures, minimum 48px control checks; cart review guidance and larger receipt/tender controls. Existing server/fixture/machine untouched. New CI NOT_RUN. No final release or 85-point claim.
+
+## SEN-13 / SEN-14 verified; SEN-15 documentation
+- Source 478a102, CI 46373133246: five jobs PASS, JUnit 22 + PostgreSQL IT 26 + Vitest 25 + Chromium 21 + V1 reproduction 1 = 95 tests. Four scenarios, ADMIN_UI_PASS and OUTBOX_RECOVERY_PASS 8 events observed. Gitleaks 253 commits, no leaks under configured rules. Browser artifact 15356015041, archive independently hashed and 69 named brand captures decoded 1080x1920. See evidence. Normal/contrast exact ledger and minimum touch checks passed; no WCAG certification.
+- Main read-only review: e0cb5cd is merge PR #96, 57 commits ahead of initial baseline 9477fe7; relative to tested branch source, main is 1 ahead / 14 behind. Do not modify main or attribute merge to current execution. README update documents current verified scope. New documentation commit CI not yet observed. SEN-16 final assessment pending.

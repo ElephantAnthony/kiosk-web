@@ -69,3 +69,5 @@
 - [SEN-12 accessibility checkpoint](runs/SEN-12-pass-46371380679.md): 19 browser tests and five jobs PASS, branded contrast audit and archive digest.
 
 - [SEN-12 payment gate](runs/SEN-12-payment-pass-46372041304.md): 19 Chromium tests, five jobs PASS, actual report and selected capture hashes.
+
+- [SEN-14 regression gate](runs/SEN-14-pass-46373133246.md): five jobs PASS, 95 tests, actual browser archive and selected image hashes, main read-only review.

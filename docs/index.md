@@ -25,3 +25,6 @@ Public technical evidence only. No personal application drafts or claimed indivi
 
 ## Final verified checkpoint
 - [M1 final results and screenshot hashes](evidence/runs/SEN-07-pass-45922321237.md)
+
+## Latest extended prototype verification
+- [SEN-14 regression and accessibility gate](evidence/runs/SEN-14-pass-46373133246.md)
